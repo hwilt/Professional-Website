@@ -179,9 +179,11 @@ section h2 {
 }
 
 /* ---------- Contact ---------- */
+/* Kept well clear of the 1.6rem section h2 above it — at 1.5rem the address
+   read as a second heading rather than as the section's content. */
 .contact a {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.15rem;
   text-decoration: none;
   color: var(--ink);
 }
@@ -191,7 +193,7 @@ section h2 {
 .email-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 /* Shown by copy-email.js, so it never appears without a handler behind it.
@@ -204,8 +206,9 @@ section h2 {
 .copy-email {
   display: inline-grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  position: relative;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: 1px solid var(--green);
   border-radius: 4px;
@@ -216,6 +219,12 @@ section h2 {
 }
 
 .copy-email[hidden] { display: none; }
+
+.copy-email::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+}
 
 .copy-email:hover,
 .copy-email.is-copied { transition-duration: 0.15s; }
