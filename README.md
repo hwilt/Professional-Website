@@ -16,7 +16,8 @@ public/            # everything served publicly (Cloudflare assets directory)
 │   ├── home.css   # home page only
 │   └── error.css  # 404 page only
 ├── js/
-│   └── nav.js     # sticky nav pill toggle
+│   ├── nav.js        # sticky nav pill toggle
+│   └── copy-email.js # clipboard button in the contact section
 ├── documents/     # resume PDF
 └── favicon / icon / og-image files
 wrangler.jsonc     # deploy config (not served)
