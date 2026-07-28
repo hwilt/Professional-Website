@@ -188,6 +188,84 @@ section h2 {
 
 .contact a:hover { color: var(--clay); }
 
+.email-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Shown by copy-email.js, so it never appears without a handler behind it.
+   Grid rather than flex so both icons share one cell and can cross-fade.
+
+   Durations are split by direction throughout this block: the base rule holds
+   the slow value, which is what plays on the way *out* (back to default), and
+   the :hover / .is-copied rules override it with a quick value on the way in.
+   Confirming a copy should feel immediate; releasing it should not. */
+.copy-email {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--green);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--green);
+  cursor: pointer;
+  transition: background 0.45s ease, color 0.45s ease, border-color 0.45s ease;
+}
+
+.copy-email[hidden] { display: none; }
+
+.copy-email:hover,
+.copy-email.is-copied { transition-duration: 0.15s; }
+
+.copy-email:hover {
+  background: var(--clay);
+  border-color: var(--clay);
+  color: var(--cream);
+}
+
+.copy-email.is-copied {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--cream);
+}
+
+.copy-email svg {
+  grid-area: 1 / 1;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 0.45s ease;
+}
+
+.copy-email.is-copied svg { transition-duration: 0.15s; }
+
+.copy-email .icon-check,
+.copy-email.is-copied .icon-copy { opacity: 0; }
+
+.copy-email.is-copied .icon-check { opacity: 1; }
+
+/* Held at opacity 0 with its text intact rather than emptied on the way out,
+   so the label fades with the button instead of vanishing mid-fade. */
+.copy-status {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--green);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.copy-status.is-shown {
+  opacity: 1;
+  transition-duration: 0.15s;
+}
+
 .contact-links {
   display: flex;
   gap: 18px;

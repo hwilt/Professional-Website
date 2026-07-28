@@ -145,7 +145,19 @@
 
   <section class="contact" id="contact">
     <h2>Contact</h2>
-    <p><a href="mailto:henry@hwilt.com">henry@hwilt.com</a></p>
+    <p class="email-row">
+      <a href="mailto:henry@hwilt.com">henry@hwilt.com</a>
+      <button class="copy-email" type="button" data-copy="henry@hwilt.com" aria-label="Copy email address" hidden>
+        <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="9" y="9" width="11" height="11" rx="2" />
+          <path d="M5 15V5a2 2 0 0 1 2-2h8" />
+        </svg>
+        <svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12.5 10 17.5 19 7" />
+        </svg>
+      </button>
+      <span class="copy-status" role="status" aria-live="polite"></span>
+    </p>
     <ul class="contact-links">
       <li><a href="https://www.linkedin.com/in/henrywilt" target="_blank" rel="noopener">linkedin →</a></li>
       <li><a href="https://github.com/hwilt" target="_blank" rel="noopener">github →</a></li>
@@ -159,6 +171,7 @@
 </div>
 
 <script src="/js/nav.js" defer></script>
+<script src="/js/copy-email.js" defer></script>
 
 </body>
 </html>
